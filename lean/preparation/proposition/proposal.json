@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of finite local dimensions $m,n\\ge 2$, does there exist a real polynomial $f$ in the real and imaginary parts of the matrix entries of a bipartite state, invariant under local unitary conjugation, such that every density operator $\\rho$ on $\\mathbb{C}^{m}\\otimes\\mathbb{C}^{n}$ satisfies\n$$\nf(\\rho)\\ge 0 \\quad\\Longleftrightarrow\\quad \\rho\\ \\text{is separable}?\n$$\nThe polynomial may depend on $(m,n)$.",
+      "id": "dimensions-and-polynomial",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 2 ≤ m → 2 ≤ n →\n    ∃ f : MvPolynomial ((Fin m × Fin n) × (Fin m × Fin n) × Bool) ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density operator is a positive semidefinite operator of trace one.",
+      "id": "density-operators",
+      "lean_fragment": "def SeparabilityPolynomialTarget.IsDensity {m n : ℕ}\n    (ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Invariance means that $f((U_A\\otimes U_B)\\rho(U_A\\otimes U_B)^*)=f(\\rho)$ for every density operator $\\rho$ and all unitaries $U_A\\in U(m)$ and $U_B\\in U(n)$. Here $(\\cdot)^*$ denotes the adjoint.",
+      "id": "local-unitary-invariance",
+      "lean_fragment": "def SeparabilityPolynomialTarget.IsInvariant {m n : ℕ}\n    (f : MvPolynomial ((Fin m × Fin n) × (Fin m × Fin n) × Bool) ℝ) : Prop :=\n  ∀ (UA : unitaryGroup (Fin m) ℂ) (UB : unitaryGroup (Fin n) ℂ)\n    (ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ),\n    SeparabilityPolynomialTarget.IsDensity ρ →\n    MvPolynomial.eval (SeparabilityPolynomialTarget.coords\n      (((UA : Matrix _ _ ℂ) ⊗ₖ (UB : Matrix _ _ ℂ)) * ρ *\n        ((UA : Matrix _ _ ℂ) ⊗ₖ (UB : Matrix _ _ ℂ))ᴴ)) f =\n      MvPolynomial.eval (SeparabilityPolynomialTarget.coords ρ) f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density operator is separable if it can be written as a finite sum $\\rho=\\sum_{i=1}^k A_i\\otimes B_i$, where each $A_i$ and $B_i$ is positive semidefinite on the corresponding local space.",
+      "id": "separable-states",
+      "lean_fragment": "def SeparabilityPolynomialTarget.separableCone {m n : ℕ}\n    (ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) : Prop :=\n  ∃ k : ℕ,\n    ∃ A : Fin k → Matrix (Fin m) (Fin m) ℂ,\n      ∃ B : Fin k → Matrix (Fin n) (Fin n) ℂ,\n        (∀ i, (A i).PosSemidef ∧ (B i).PosSemidef) ∧\n          ρ = ∑ i : Fin k, A i ⊗ₖ B i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that every density operator $\\rho$ on $\\mathbb{C}^{m}\\otimes\\mathbb{C}^{n}$ satisfies\n$$\nf(\\rho)\\ge 0 \\quad\\Longleftrightarrow\\quad \\rho\\ \\text{is separable}?\n$$",
+      "id": "sign-characterization",
+      "lean_fragment": "      SeparabilityPolynomialTarget.IsInvariant f ∧\n        ∀ ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ,\n          SeparabilityPolynomialTarget.IsDensity ρ →\n            (0 ≤ MvPolynomial.eval (SeparabilityPolynomialTarget.coords ρ) f ↔\n              SeparabilityPolynomialTarget.separableCone ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dcd8e0a9a4a4ece58e3e358904da07965cfd20a5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the polynomial coordinates, local unitary action and separability predicate and retains both implications. A fixed TrureTuring result gives a formal disproof at local dimensions two and three.",
+      "credit": "O. Krüger and R. F. Werner’s April 2005 compilation records this question in Problem 3. R. F. Werner is the entry contact. The orbit completeness answer credits A. Sudbery and quotes Onishchik and Vinberg’s theorem. The single inequality disproof is credited to TrureTuring.",
+      "motivation": "A single polynomial sign test would characterize separability of arbitrary bipartite density operators in each fixed pair of local dimensions.",
+      "statement": "For every pair of finite local dimensions $m,n\\ge 2$, does there exist a real polynomial $f$ in the real and imaginary parts of the matrix entries of a bipartite state, invariant under local unitary conjugation, such that every density operator $\\rho$ on $\\mathbb{C}^{m}\\otimes\\mathbb{C}^{n}$ satisfies\n$$\nf(\\rho)\\ge 0 \\quad\\Longleftrightarrow\\quad \\rho\\ \\text{is separable}?\n$$\nThe polynomial may depend on $(m,n)$.",
+      "title": "Krüger–Werner Problem 3 on a single polynomial inequality for bipartite separability"
+    },
+    "zh": {
+      "contribution": "Lean 明确给出多项式坐标、局域酉作用与可分性谓词，并保留判据的两个蕴含方向。TrureTuring 的固定声明在局域维数二和三给出形式化否证。",
+      "credit": "该子问载于 O. Krüger 和 R. F. Werner 编纂的 2005 年 4 月版第 3 题。Werner 是该条联系人。相邻的轨道完备性解答归功于 A. Sudbery 援引 Onishchik 与 Vinberg 的定理。单一不等式的否证归于 TrureTuring。",
+      "motivation": "若该判据成立，每对固定局域维数下，判断一个实多项式的值是否非负即可确定任意双体密度算子是否可分。",
+      "statement": "对每对有限局域维数 $m,n\\ge 2$，是否存在一个以双体态矩阵元的实部和虚部为变量、在局域酉共轭下不变的实系数多项式 $f$，使得 $\\mathbb{C}^{m}\\otimes\\mathbb{C}^{n}$ 上的每个密度算子 $\\rho$ 都满足\n$$\nf(\\rho)\\ge 0 \\quad\\Longleftrightarrow\\quad \\rho\\ \\text{可分}?\n$$\n允许 $f$ 依赖于 $(m,n)$。",
+      "title": "Krüger–Werner 第 3 题中的双体可分性单一多项式判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084059-702E-KrugerWernerSinglePolynomialSeparability",
+  "review_scope": {
+    "boundary_cases": "The range includes two by two and the asymmetric pair two by three. A factor of dimension one makes every density operator a product with the scalar density operator, so a constant positive polynomial suffices there. Zero is included on the nonnegative side.",
+    "correspondence": {
+      "conclusion": "For each admissible dimension pair the same polynomial must be nonnegative exactly on separable density operators. Lean states the existence claim so its proof or disproof can be submitted.",
+      "correspondence": "Real and imaginary coordinates encode the polynomial entries on Hermitian operators, product indices encode a tensor product basis, and conjugate transpose implements the adjoint from page 18.",
+      "definitions": "Density means positive semidefinite with trace one. On density operators the finite sum of tensor products of positive semidefinite local factors is equivalent to a convex combination of products of local density operators. Invariance is constancy under local unitary conjugation.",
+      "hypotheses": "Both dimensions are finite natural numbers at least two. The witness has real coefficients in the real and imaginary parts of the entries. Invariance and classification apply to density operators.",
+      "reviewer": "site-review-cQutSkTZLj1s5ZRQTrJrbGmzxDVDa9DB6vY8TsddyQA",
+      "scope": "The target is the dimension dependent biconditional in the third related bullet. The orbit completeness question, its finite list and multipartite variants, and the one way criteria have separate source coordinates.",
+      "source_statement": "Page 18 of quant-ph/0504166v1 asks in the third related bullet whether the nonnegative locus of one polynomial invariant is the set of separable states. Its final sentence permits dependence on the local dimensions."
+    },
+    "dependencies": "The frozen statement uses Mathlib matrices, semidefiniteness, trace, unitary groups, Kronecker products and multivariate polynomials. The registered TrureTuring result is a separate disproof.",
+    "domains": "The inputs are operators on the tensor product of two finite complex spaces. Polynomial coordinates are indexed by a pair of matrix indices and a Boolean selecting the real or imaginary component.",
+    "nonvacuity": "For each admissible pair, products of normalized rank one projections furnish states. The same witness must classify all density operators, including singular ones.",
+    "preparer": "site-publication-dcd8e0a9a4a4ece58e3e358904da07965cfd20a5",
+    "reviewer": "site-review-cQutSkTZLj1s5ZRQTrJrbGmzxDVDa9DB6vY8TsddyQA",
+    "source_sha256": "7e5f39315cc607b64b94f093e03a878d86235409856ca563d67b0ab686ef02ab",
+    "target_digest": "c04060de968e3f7656de4c7758f073540347a4f0efc5a62fb50598069c3f9234"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "O. Krüger",
+      "R. F. Werner"
+    ],
+    "locator": "Problem 3, “Polynomial entanglement invariants”, p. 18, third bullet under “But we may add some further, closely related problems”, including the dimension-dependent variant in its last sentence.",
+    "path": "README.md",
+    "prior_credit": "Krüger and Werner’s compilation records the question on p. 18. The Solution on p. 20 credits A. Sudbery for identifying the applicability of Onishchik and Vinberg’s orbit-separation theorem to the completeness question. TrureTuring’s fixed Lean result refutes the dimension-dependent separability criterion using local dimensions 2 and 3.",
+    "revision": "dcd8e0a9a4a4ece58e3e358904da07965cfd20a5",
+    "sha256": "7e5f39315cc607b64b94f093e03a878d86235409856ca563d67b0ab686ef02ab"
+  },
+  "source_digest": "7e5f39315cc607b64b94f093e03a878d86235409856ca563d67b0ab686ef02ab",
+  "sources": {
+    "README.md": {
+      "sha256": "7e5f39315cc607b64b94f093e03a878d86235409856ca563d67b0ab686ef02ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker\n\ndef SeparabilityPolynomialTarget.coords {m n : ℕ}\n    (ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) :\n    (Fin m × Fin n) × (Fin m × Fin n) × Bool → ℝ :=\n  fun (p, q, b) => if b then (ρ p q).im else (ρ p q).re\n\ndef SeparabilityPolynomialTarget.IsDensity {m n : ℕ}\n    (ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1\n\ndef SeparabilityPolynomialTarget.separableCone {m n : ℕ}\n    (ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) : Prop :=\n  ∃ k : ℕ,\n    ∃ A : Fin k → Matrix (Fin m) (Fin m) ℂ,\n      ∃ B : Fin k → Matrix (Fin n) (Fin n) ℂ,\n        (∀ i, (A i).PosSemidef ∧ (B i).PosSemidef) ∧\n          ρ = ∑ i : Fin k, A i ⊗ₖ B i\n\ndef SeparabilityPolynomialTarget.IsInvariant {m n : ℕ}\n    (f : MvPolynomial ((Fin m × Fin n) × (Fin m × Fin n) × Bool) ℝ) : Prop :=\n  ∀ (UA : unitaryGroup (Fin m) ℂ) (UB : unitaryGroup (Fin n) ℂ)\n    (ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ),\n    SeparabilityPolynomialTarget.IsDensity ρ →\n    MvPolynomial.eval (SeparabilityPolynomialTarget.coords\n      (((UA : Matrix _ _ ℂ) ⊗ₖ (UB : Matrix _ _ ℂ)) * ρ *\n        ((UA : Matrix _ _ ℂ) ⊗ₖ (UB : Matrix _ _ ℂ))ᴴ)) f =\n      MvPolynomial.eval (SeparabilityPolynomialTarget.coords ρ) f\n\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 2 ≤ m → 2 ≤ n →\n    ∃ f : MvPolynomial ((Fin m × Fin n) × (Fin m × Fin n) × Bool) ℝ,\n      SeparabilityPolynomialTarget.IsInvariant f ∧\n        ∀ ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ,\n          SeparabilityPolynomialTarget.IsDensity ρ →\n            (0 ≤ MvPolynomial.eval (SeparabilityPolynomialTarget.coords ρ) f ↔\n              SeparabilityPolynomialTarget.separableCone ρ)\n",
+    "state": "preparing",
+    "target_digest": "c04060de968e3f7656de4c7758f073540347a4f0efc5a62fb50598069c3f9234"
+  },
+  "target_id": "proposition"
+}

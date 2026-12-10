@@ -24,6 +24,30 @@
           "value": "若该判据成立，固定两侧的局域维数后，只需判断一个多项式的值是否非负，就能确定任意双体密度算子是否可分。"
         }
       },
+      "review": {
+        "boundary_cases": "The range includes two by two and the asymmetric pair two by three. A factor of dimension one makes every density operator a product with the scalar density operator, so a constant positive polynomial suffices there. Zero is included on the nonnegative side.",
+        "correspondence": {
+          "conclusion": "For each admissible dimension pair the same polynomial must be nonnegative exactly on separable density operators. Lean states the existence claim so its proof or disproof can be submitted.",
+          "correspondence": "Real and imaginary coordinates encode the polynomial entries on Hermitian operators, product indices encode a tensor product basis, and conjugate transpose implements the adjoint from page 18.",
+          "definitions": "Density means positive semidefinite with trace one. On density operators the finite sum of tensor products of positive semidefinite local factors is equivalent to a convex combination of products of local density operators. Invariance is constancy under local unitary conjugation.",
+          "hypotheses": "Both dimensions are finite natural numbers at least two. The witness has real coefficients in the real and imaginary parts of the entries. Invariance and classification apply to density operators.",
+          "reviewer": "site-review-cQutSkTZLj1s5ZRQTrJrbGmzxDVDa9DB6vY8TsddyQA",
+          "scope": "The target is the dimension dependent biconditional in the third related bullet. The orbit completeness question, its finite list and multipartite variants, and the one way criteria have separate source coordinates.",
+          "source_statement": "Page 18 of quant-ph/0504166v1 asks in the third related bullet whether the nonnegative locus of one polynomial invariant is the set of separable states. Its final sentence permits dependence on the local dimensions."
+        },
+        "dependencies": "The frozen statement uses Mathlib matrices, semidefiniteness, trace, unitary groups, Kronecker products and multivariate polynomials. The registered TrureTuring result is a separate disproof.",
+        "domains": "The inputs are operators on the tensor product of two finite complex spaces. Polynomial coordinates are indexed by a pair of matrix indices and a Boolean selecting the real or imaginary component.",
+        "evidence": {
+          "audit_sha256": "1838c320b3948926f2e277e794ea4c33002dc72788aea852e71fbdee73f53c0e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "219f653244c738dad2987e46df08052683a4a909a896cdd427f276b1d4ec16dd"
+        },
+        "nonvacuity": "For each admissible pair, products of normalized rank one projections furnish states. The same witness must classify all density operators, including singular ones.",
+        "preparer": "site-publication-dcd8e0a9a4a4ece58e3e358904da07965cfd20a5",
+        "reviewer": "site-review-cQutSkTZLj1s5ZRQTrJrbGmzxDVDa9DB6vY8TsddyQA",
+        "source_sha256": "7e5f39315cc607b64b94f093e03a878d86235409856ca563d67b0ab686ef02ab",
+        "target_digest": "c04060de968e3f7656de4c7758f073540347a4f0efc5a62fb50598069c3f9234"
+      },
       "source": {
         "authors": [
           "O. Krüger",
@@ -35,7 +59,7 @@
         "revision": "dcd8e0a9a4a4ece58e3e358904da07965cfd20a5",
         "sha256": "7e5f39315cc607b64b94f093e03a878d86235409856ca563d67b0ab686ef02ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c04060de968e3f7656de4c7758f073540347a4f0efc5a62fb50598069c3f9234"
     }
   }
