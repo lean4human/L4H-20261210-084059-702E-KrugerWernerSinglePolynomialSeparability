@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Any finite degree, including zero, is allowed. When one factor has dimension one, every density operator is separable and a constant positive witness works.",
+      "clause": "dimensions-and-polynomial",
+      "conclusion": "At each admissible pair one polynomial must meet both the invariance and sign requirements across the entire state domain.",
+      "definitions": "A Boolean coordinate selects the real or imaginary part of each complex entry in a product basis. Coefficients and the result of evaluation are real.",
+      "dependencies": "The quantifiers use natural numbers and finite index types. The witness has Mathlib multivariate polynomial type over the reals.",
+      "hypotheses": "Both dimensions are at least two. On Hermitian matrices the conjugate of an entry is the swapped entry, and real and imaginary parts are linear combinations of the entries and their conjugates.",
+      "nonvacuity": "Dimensions two and three are admissible, and rank one product projections give genuine trace one states on that space.",
+      "quantifiers": "The universal quantifiers over both dimensions precede the polynomial existential, which in turn precedes the universal state test.",
+      "scope_and_credit": "Page 18 expressly allows f to depend on the dimensions. This is the dimension dependent question recorded by Krüger and Werner.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular density operators belong to the domain, including a rank one projection. The zero matrix fails the trace one condition.",
+      "clause": "density-operators",
+      "conclusion": "Both the local unitary equality and the sign biconditional are imposed on every matrix with these two properties.",
+      "definitions": "Positive semidefiniteness and the trace one condition encode the standard complex density operator on the product indexed space.",
+      "dependencies": "The frozen IsDensity definition uses the Mathlib PosSemidef predicate and Matrix.trace on complex matrices.",
+      "hypotheses": "The input is square on the bipartite complex space and must satisfy both positivity and trace normalization.",
+      "nonvacuity": "The projection onto any normalized product vector is positive semidefinite of trace one, giving an input in every allowed pair.",
+      "quantifiers": "Both obligations quantify over complex matrices and apply their formulas whenever the quantified matrix satisfies the density predicate.",
+      "scope_and_credit": "Page 18 defines the invariant on bipartite density operators. The Lean positivity and trace conditions specify that source domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity pair is allowed, as are scalar unitary phases whose contributions cancel with the adjoint on the right.",
+      "clause": "local-unitary-invariance",
+      "conclusion": "Evaluating the same real polynomial on the conjugated state and on the original state gives equal real values.",
+      "definitions": "The Kronecker product of the two unitaries multiplies the state on the left and its conjugate transpose multiplies on the right.",
+      "dependencies": "The expression uses Mathlib unitary groups, Kronecker products, conjugate transpose and evaluation at the real and imaginary coordinates.",
+      "hypotheses": "Invariance is required for density operator inputs. Unitary conjugation preserves positive semidefiniteness and the trace.",
+      "nonvacuity": "Both unitary groups contain identity elements and the equality is required on a nonempty density domain for every unitary pair.",
+      "quantifiers": "For the chosen polynomial, Lean quantifies over all local unitary pairs and all density operators of the chosen dimensions.",
+      "scope_and_credit": "Page 18 specifies this conjugation for equally entangled states. The page 20 orbit separation theorem answers the separate completeness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty sum gives zero, which cannot have trace one. A positive semidefinite factor of trace zero is zero and contributes a zero term.",
+      "clause": "separable-states",
+      "conclusion": "The separability predicate holds exactly when the matrix is a finite sum of Kronecker products of positive semidefinite local factors.",
+      "definitions": "Each nonzero positive product term can be normalized by the two factor traces. Their trace product is its convex weight, and the weights sum to one on trace one states. A convex weight can conversely be absorbed into one factor.",
+      "dependencies": "The cone presentation uses finite sums, matrix positivity and the Kronecker product. Trace multiplicativity gives the weights in the normalized presentation.",
+      "hypotheses": "Both local factors are positive semidefinite on their own local space. The density hypothesis normalizes the resulting sum to trace one.",
+      "nonvacuity": "A product of two local density operators gives a valid one term decomposition and itself has trace one.",
+      "quantifiers": "For each separable matrix, a finite length and two lists of local factors give positive semidefinite factors at every common index.",
+      "scope_and_credit": "The source bullet concerns separability on bipartite density operators. Normalizing the positive product factors recovers the usual convex combination formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero polynomial value meets the test. An entangled density operator must therefore have strictly negative value under a successful witness.",
+      "clause": "sign-characterization",
+      "conclusion": "Nonnegative value implies separability, and separability implies nonnegative value. Both directions and the non-strict inequality are retained.",
+      "definitions": "The compared scalar is real polynomial evaluation on matrix coordinates, and the predicate on the right tests separability of the same matrix.",
+      "dependencies": "Real evaluation of the Mathlib multivariate polynomial is compared with zero and linked by an iff to the separable cone predicate.",
+      "hypotheses": "The dimension bounds and invariance are retained, and each instance of the biconditional assumes the input is a density operator.",
+      "nonvacuity": "Product density operators and entangled ones both occur in the allowed dimensions, and the same witness would have to classify both.",
+      "quantifiers": "Once chosen for the dimension pair, the same invariant polynomial is used in the biconditional for every density operator.",
+      "scope_and_credit": "The p. 18 bullet states the biconditional and names two one way variants. The fixed TrureTuring declaration refutes the full existence claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "219f653244c738dad2987e46df08052683a4a909a896cdd427f276b1d4ec16dd",
+  "repository": "lean4human/L4H-20261210-084059-702E-KrugerWernerSinglePolynomialSeparability",
+  "reviewer_operation": "site-review-cQutSkTZLj1s5ZRQTrJrbGmzxDVDa9DB6vY8TsddyQA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchored clauses cover the dimension dependent question in the third related bullet on page 18. The final sentence permits dimension dependence. The opening definition and equation on that page fix the polynomial, density domain and local unitary action. On trace one states the positive sum gives standard separability. The sign clause preserves zero and both implications. Page 20 answers orbit completeness. The frozen target states the existence claim and the fixed TrureTuring declaration establishes its negation.",
+  "source_digest": "7e5f39315cc607b64b94f093e03a878d86235409856ca563d67b0ab686ef02ab",
+  "target_id": "proposition"
+}
